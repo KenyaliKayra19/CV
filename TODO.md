@@ -1,0 +1,18 @@
+- [x] Complete Egitim model in models.py: Add fields seviye, kurum, baslangic_yili, bitis_yili, konum, and __str__ method.
+- [x] Run Django makemigrations to create migration files.
+- [x] Run Django migrate to apply changes to the database.
+- [x] Update KisiselBilgiler model: Add su_an_ki_konum, uyruk fields.
+- [x] Add IsDeneyimi model with pozisyon, sirket, baslangic_yili, bitis_yili, konum, sorumluluklar, and __str__.
+- [x] Add Beceri model with isim and __str__.
+- [x] Add Kurs model with ad, aciklama, yil, and __str__.
+- [x] Add Belge model with basari and __str__.
+- [x] Add Iletisim model with eposta, telefon, instagram, github, and __str__.
+- [x] Run makemigrations for new models.
+- [x] Run migrate to apply new changes.
+- [x] Update settings.py: Add STATICFILES_DIRS, TEMPLATES DIRS.
+- [x] Create templates/cv/base.html with Bootstrap navbar.
+- [x] Create templates/cv/cv.html with provided HTML code, adjusted for model data.
+- [x] Update views.py: Add CV view to fetch and render data.
+- [x] Create cv/urls.py and include in main urls.py.
+- [x] Add sample data for all models.
+- [x] Test homepage.

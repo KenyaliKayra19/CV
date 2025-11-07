@@ -1,0 +1,192 @@
+{% extends "cv/base.html" %}
+
+{% block title %}CV - {{ kisisel.ad }} {{ kisisel.soyad }}{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content text-center">
+            <div class="hero-text">
+                <h1 class="hero-name">{{ kisisel.ad }} {{ kisisel.soyad }}</h1>
+                <h2 class="hero-title">{{ kisisel.meslek }}</h2>
+                <p class="hero-description">{{ kisisel.ozet }}</p>
+            </div>
+            <div class="hero-image">
+                <div class="profile-placeholder">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section">
+        <div class="container">
+            <h2 class="section-title">Hakkımda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>{{ kisisel.ozet }}</p>
+                    <div class="personal-info">
+                        <div class="info-item">
+                            <i class="fas fa-birthday-cake"></i>
+                            <span>{{ kisisel.dogum_tarihi|date:"d F Y" }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>{{ kisisel.dogum_yeri }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-globe"></i>
+                            <span>{{ kisisel.su_an_ki_konum }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-flag"></i>
+                            <span>{{ kisisel.uyruk }}</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-language"></i>
+                            <span>{{ kisisel.diller }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section section">
+        <div class="container">
+            <h2 class="section-title">Eğitim</h2>
+            <div class="timeline">
+                {% for egitim in egitimler %}
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>{{ egitim.seviye }}</h3>
+                        <h4>{{ egitim.kurum }}</h4>
+                        <p class="timeline-date">{{ egitim.baslangic_yili }} - {% if egitim.bitis_yili %}{{ egitim.bitis_yili }}{% else %}Devam{% endif %}</p>
+                        <p class="timeline-location"><i class="fas fa-map-marker-alt"></i> {{ egitim.konum }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section section">
+        <div class="container">
+            <h2 class="section-title">İş Deneyimi</h2>
+            <div class="experience-grid">
+                {% for deneyim in deneyimler %}
+                <div class="experience-card">
+                    <div class="card-header">
+                        <h3>{{ deneyim.pozisyon }}</h3>
+                        <h4>{{ deneyim.sirket }}</h4>
+                        <p class="card-date">{{ deneyim.baslangic_yili }} - {% if deneyim.bitis_yili %}{{ deneyim.bitis_yili }}{% else %}Devam{% endif %}</p>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-location"><i class="fas fa-map-marker-alt"></i> {{ deneyim.konum }}</p>
+                        <p>{{ deneyim.sorumluluklar }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section section">
+        <div class="container">
+            <h2 class="section-title">Beceriler</h2>
+            <div class="skills-container">
+                {% for beceri in beceriler %}
+                <div class="skill-item">
+                    <span class="skill-name text-center">
+                        {% if beceri.isim == "Python" %}<i class="fab fa-python"></i> {% endif %}
+                        {% if beceri.isim == "JavaScript" %}<i class="fab fa-js-square"></i> {% endif %}
+                        {% if beceri.isim == "HTML" %}<i class="fa-brands fa-html5"></i> {% endif %}
+                        {% if beceri.isim == "CSS" %}<i class="fa-brands fa-css3-alt"></i> {% endif %}
+                        {% if beceri.isim == "Django" %}<i class="fas fa-code"></i> {% endif %}
+                        {% if beceri.isim == "React" %}<i class="fab fa-react"></i> {% endif %}
+                        {% if beceri.isim == "SQL" %}<i class="fas fa-database"></i> {% endif %}
+                        {{ beceri.isim }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses & Certificates Section -->
+    <section id="courses" class="courses-section section">
+        <div class="container">
+            <h2 class="section-title">Kurslar ve Belgeler</h2>
+            <div class="courses-grid">
+                {% for kurs in kurslar %}
+                <div class="course-card">
+                    <div class="card-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>{{ kurs.ad }}</h3>
+                    <p>{{ kurs.aciklama }}</p>
+                    <span class="course-year">{{ kurs.yil }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% if belgeler %}
+            <div class="certificates-list">
+                <h3>Belgeler</h3>
+                <ul>
+                    {% for belge in belgeler %}
+                    <li><i class="fas fa-trophy"></i> {{ belge.basari }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>E-posta</h3>
+                    <p>{{ iletisim.eposta }}</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Telefon</h3>
+                    <p>{{ iletisim.telefon }}</p>
+                </div>
+                {% if iletisim.instagram %}
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <a href="{{ iletisim.instagram }}" target="_blank">@{{ iletisim.instagram|slice:"26:-1" }}</a>
+                </div>
+                {% endif %}
+                {% if iletisim.github %}
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <h3>GitHub</h3>
+                    <a href="{{ iletisim.github }}" target="_blank">@{{ iletisim.github|slice:"19:" }}</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 07.11.2025 {{ kisisel.ad }} {{ kisisel.soyad }}.</p>
+        </div>
+    </footer>
+{% endblock %}
